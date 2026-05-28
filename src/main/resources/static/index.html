@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Wanderlust Travel Planner — Discover optimal routes across Europe using Dijkstra, BFS & DFS algorithms with an interactive map">
+  <meta name="theme-color" content="#0D9488">
+  <meta name="keywords" content="travel planner, Dijkstra, BFS, DFS, graph algorithms, Europe routes">
+  <title>Wanderlust — Discover Europe's Hidden Routes</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/landing.css">
+</head>
+<body>
+
+  <!-- Scroll Progress -->
+  <div class="scroll-progress" aria-hidden="true"></div>
+
+  <!-- ===== Navigation ===== -->
+  <nav class="nav" id="main-nav" aria-label="Main navigation">
+    <a href="#hero" class="nav-logo">
+      <span class="nav-logo-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 16v-2l-8-5V3.5a1.5 1.5 0 0 0-3 0V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z"/>
+        </svg>
+      </span>
+      <span class="nav-logo-text">Wanderlust</span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#features">Features</a></li>
+      <li><a href="#howitworks">How It Works</a></li>
+      <li><a href="#login">Login</a></li>
+      <li><a href="app.html" class="nav-cta">Launch App</a></li>
+    </ul>
+  </nav>
+
+  <!-- ===== SECTION 1: HERO ===== -->
+  <section class="section hero" id="hero">
+    <div class="hero-bg" aria-hidden="true">
+      <div class="hero-gradient g1"></div>
+      <div class="hero-gradient g2"></div>
+      <div class="hero-gradient g3"></div>
+      <canvas id="hero-canvas"></canvas>
+    </div>
+
+    <div class="hero-content reveal">
+      <div class="hero-badge" data-delay="200">
+        <span class="hero-badge-dot" aria-hidden="true"></span>
+        Graph-Powered Route Planning
+      </div>
+
+      <h1 class="hero-title">
+        <span id="hero-typed" data-text="Discover Europe's Hidden Routes">Discover Europe's Hidden Routes</span>
+      </h1>
+
+      <p class="hero-subtitle" data-delay="400">
+        Navigate 9 iconic European cities with the power of Dijkstra's algorithm. 
+        Optimize for time, cost, or distance — your perfect journey awaits.
+      </p>
+
+      <div class="hero-buttons" data-delay="600">
+        <a href="app.html" class="btn-primary" id="cta-launch">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+          Launch Planner
+        </a>
+        <a href="#features" class="btn-secondary" id="cta-learn">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>
+          Learn More
+        </a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator" aria-hidden="true">
+      <span>Scroll</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="7 13 12 18 17 13"/><polyline points="7 6 12 11 17 6"/></svg>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 2: FEATURES ===== -->
+  <section class="section features" id="features">
+    <div class="features-inner">
+      <header class="section-header reveal">
+        <div class="section-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+          What We Offer
+        </div>
+        <h2 class="section-title">Powerful <span>Features</span> for Travelers</h2>
+        <p class="section-desc">Built with classic computer science algorithms applied to real-world European travel routing.</p>
+      </header>
+
+      <div class="features-grid">
+        <article class="feature-card reveal" data-delay="0">
+          <div class="feature-icon teal" aria-hidden="true">⚡</div>
+          <h3>Dijkstra's Algorithm</h3>
+          <p>Dynamic multi-weight shortest path computation. Optimize routes by time, distance, or cost with O(E log V) performance.</p>
+        </article>
+
+        <article class="feature-card reveal" data-delay="100">
+          <div class="feature-icon orange" aria-hidden="true">🔍</div>
+          <h3>BFS & DFS Traversal</h3>
+          <p>Breadth-First Search finds minimum-stop routes while Depth-First Search explores deep paths — classic graph theory in action.</p>
+        </article>
+
+        <article class="feature-card reveal" data-delay="200">
+          <div class="feature-icon amber" aria-hidden="true">💰</div>
+          <h3>Budget Constraints</h3>
+          <p>Set a maximum budget and our modified Dijkstra discards paths that exceed your financial limit during relaxation.</p>
+        </article>
+
+        <article class="feature-card reveal" data-delay="300">
+          <div class="feature-icon rose" aria-hidden="true">🗺️</div>
+          <h3>Interactive Map</h3>
+          <p>Leaflet-powered map with pulsing markers, animated glowing routes, and real coordinate data for 9 European cities.</p>
+        </article>
+
+        <article class="feature-card reveal" data-delay="400">
+          <div class="feature-icon teal" aria-hidden="true">📍</div>
+          <h3>Multi-Stop Itineraries</h3>
+          <p>Add multiple stopovers and our engine stitches sub-routes seamlessly — London → Prague → Vienna → Rome, all optimized.</p>
+        </article>
+
+        <article class="feature-card reveal" data-delay="500">
+          <div class="feature-icon orange" aria-hidden="true">🏛️</div>
+          <h3>Famous Places</h3>
+          <p>Discover top landmarks at your destination with curated highlights — from the Eiffel Tower to the Colosseum.</p>
+        </article>
+      </div>
+
+      <div class="stats-row reveal" data-delay="300">
+        <div class="stat-block">
+          <div class="stat-number" data-counter data-target="9">0</div>
+          <div class="stat-text">European Cities</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-number" data-counter data-target="3">0</div>
+          <div class="stat-text">Graph Algorithms</div>
+        </div>
+        <div class="stat-block">
+          <div class="stat-number" data-counter data-target="16">0</div>
+          <div class="stat-text">Connected Routes</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 3: HOW IT WORKS ===== -->
+  <section class="section howitworks" id="howitworks">
+    <div class="howitworks-inner">
+      <header class="section-header reveal">
+        <div class="section-label">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          Under The Hood
+        </div>
+        <h2 class="section-title">How <span>It Works</span></h2>
+        <p class="section-desc">From user input to optimized routes — powered by graph data structures and classic algorithms.</p>
+      </header>
+
+      <div class="flow-container">
+        <!-- Step 1 -->
+        <div class="flow-step reveal-left">
+          <div class="flow-text">
+            <h3>Build the Graph</h3>
+            <p>9 European cities become <strong>Nodes</strong> connected by weighted <strong>Edges</strong> storing distance (km), time (min), and cost (€). The graph is initialized at server startup.</p>
+          </div>
+          <div class="flow-number">1</div>
+          <div class="flow-visual">
+            <svg class="graph-svg" viewBox="0 0 280 160">
+              <line x1="60" y1="40" x2="140" y2="30" class="active-line"/>
+              <line x1="140" y1="30" x2="220" y2="50"/>
+              <line x1="60" y1="40" x2="80" y2="120"/>
+              <line x1="140" y1="30" x2="160" y2="110"/>
+              <line x1="220" y1="50" x2="200" y2="130"/>
+              <line x1="80" y1="120" x2="160" y2="110"/>
+              <line x1="160" y1="110" x2="200" y2="130"/>
+              <circle cx="60" cy="40" r="16" class="active"/><text x="60" y="40">LON</text>
+              <circle cx="140" cy="30" r="16" class="active"/><text x="140" y="30">PAR</text>
+              <circle cx="220" cy="50" r="16"/><text x="220" y="50">BER</text>
+              <circle cx="80" cy="120" r="16"/><text x="80" y="120">MAD</text>
+              <circle cx="160" cy="110" r="16"/><text x="160" y="110">ROM</text>
+              <circle cx="200" cy="130" r="16"/><text x="200" y="130">VIE</text>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Step 2 -->
+        <div class="flow-step reveal-right">
+          <div class="flow-text">
+            <h3>Choose Your Route</h3>
+            <p>Select origin, destination, optimization mode, budget limit, and optional stopovers. The frontend sends a <strong>POST /api/plan</strong> request to the backend.</p>
+          </div>
+          <div class="flow-number">2</div>
+          <div class="flow-visual">
+            <div class="code-block"><span class="cm">// API Request</span>
+fetch(<span class="str">'/api/plan'</span>, {
+  method: <span class="str">'POST'</span>,
+  body: JSON.stringify({
+    source: <span class="str">'london'</span>,
+    target: <span class="str">'rome'</span>,
+    mode: <span class="str">'time'</span>,
+    budget: <span class="num">500</span>
+  })
+})</div>
+          </div>
+        </div>
+
+        <!-- Step 3 -->
+        <div class="flow-step reveal-left">
+          <div class="flow-text">
+            <h3>Run Dijkstra's Algorithm</h3>
+            <p>A <strong>PriorityQueue</strong> processes nodes by minimum accumulated weight. Budget constraints prune expensive paths during edge relaxation. Runs in O(E log V).</p>
+          </div>
+          <div class="flow-number">3</div>
+          <div class="flow-visual">
+            <div class="code-block"><span class="kw">for</span> (Edge edge : curr.getEdges()) {
+  <span class="kw">double</span> alt = minWeight.get(curr)
+             + edge.getWeight(mode);
+  <span class="kw">if</span> (alt < minWeight.get(next)) {
+    minWeight.put(next, alt);
+    prev.put(next, curr);
+    pq.add(next);
+  }
+}</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== SECTION 4: LOGIN & RESOURCES ===== -->
+  <section class="section login-section" id="login">
+    <div class="login-inner">
+      <!-- Login Card -->
+      <div class="login-card reveal-left">
+        <h2>Welcome Back</h2>
+        <p class="login-sub">Sign in to save your routes and preferences</p>
+
+        <form id="login-form" autocomplete="off">
+          <div class="input-group">
+            <input type="email" id="login-email" placeholder="Email address" required>
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+          </div>
+
+          <div class="input-group">
+            <input type="password" id="login-password" placeholder="Password" required>
+            <svg class="input-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <button type="button" class="toggle-pw" aria-label="Toggle password visibility">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+            </button>
+          </div>
+
+          <div class="remember-row">
+            <label><input type="checkbox" id="remember-me"> Remember me</label>
+            <a href="#">Forgot password?</a>
+          </div>
+
+          <button type="submit" class="btn-login" id="btn-login">Sign In</button>
+        </form>
+
+        <div class="login-divider">or use demo account</div>
+        <div class="demo-creds">
+          <strong>Email:</strong> demo@wanderlust.com<br>
+          <strong>Password:</strong> travel2024
+        </div>
+      </div>
+
+      <!-- Resources Side -->
+      <div class="resources-side reveal-right">
+        <h2>Learning Resources</h2>
+        <p>Explore the computer science concepts behind Wanderlust</p>
+
+        <div class="resource-cards">
+          <a href="https://en.wikipedia.org/wiki/Dijkstra%27s_algorithm" target="_blank" rel="noopener" class="resource-item">
+            <div class="ri-icon teal">⚡</div>
+            <div class="ri-text">
+              <h4>Dijkstra's Algorithm</h4>
+              <p>Shortest path in weighted graphs</p>
+            </div>
+          </a>
+          <a href="https://en.wikipedia.org/wiki/Breadth-first_search" target="_blank" rel="noopener" class="resource-item">
+            <div class="ri-icon orange">🔍</div>
+            <div class="ri-text">
+              <h4>Breadth-First Search</h4>
+              <p>Level-by-level graph traversal</p>
+            </div>
+          </a>
+          <a href="https://en.wikipedia.org/wiki/Depth-first_search" target="_blank" rel="noopener" class="resource-item">
+            <div class="ri-icon amber">🌊</div>
+            <div class="ri-text">
+              <h4>Depth-First Search</h4>
+              <p>Deep-dive graph exploration</p>
+            </div>
+          </a>
+        </div>
+
+        <div class="tech-badges">
+          <span class="tech-badge">Java 17</span>
+          <span class="tech-badge">DSA</span>
+          <span class="tech-badge">Graph Theory</span>
+          <span class="tech-badge">HTML5</span>
+          <span class="tech-badge">CSS3</span>
+          <span class="tech-badge">JavaScript ES6+</span>
+          <span class="tech-badge">Leaflet.js</span>
+          <span class="tech-badge">Canvas API</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <ul class="footer-links">
+        <li><a href="#hero">Home</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="app.html">Launch App</a></li>
+        <li><a href="#howitworks">How It Works</a></li>
+      </ul>
+      <p>&copy; 2024 Wanderlust Travel Planner. Built with Java DSA &amp; ❤️</p>
+    </div>
+  </footer>
+
+  <script src="js/landing.js"></script>
+</body>
+</html>
